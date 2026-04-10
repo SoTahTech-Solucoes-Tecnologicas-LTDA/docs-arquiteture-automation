@@ -1,0 +1,52 @@
+---
+title: Arquitetura Modular — Módulos e Responsabilidades
+---
+graph LR
+    subgraph Configuracao["📂 docs/arquitetura/"]
+        Config["⚙️ config.yaml\nTodas as variáveis do projeto"]
+        Template_DOCX["📄 template/template.docx\nEstilo corporativo Word"]
+    end
+
+    subgraph Templates["📂 templates/"]
+        T1["institucional.md"]
+        T2["desenvolvedor.md"]
+        T3["infraestrutura.md"]
+        T4["arquitetura-geral.md"]
+        T5["arquitetura-modular.md"]
+        T6["arquitetura-funcional.md"]
+    end
+
+    subgraph Diagramas["📂 diagramas/"]
+        D1["arquitetura-geral.mmd"]
+        D2["arquitetura-modular.mmd"]
+        D3["infraestrutura.mmd"]
+        D1s["arquitetura-geral.svg\n(gerado)"]
+        D2s["arquitetura-modular.svg\n(gerado)"]
+        D3s["infraestrutura.svg\n(gerado)"]
+        D1 -->|mmdc| D1s
+        D2 -->|mmdc| D2s
+        D3 -->|mmdc| D3s
+    end
+
+    subgraph Scripts["📂 scripts/"]
+        Py["gerar.py\n(Motor Principal)"]
+        SH["gerar-*.sh"]
+        BAT["gerar-*.bat"]
+        SH -->|chama| Py
+        BAT -->|chama| Py
+    end
+
+    subgraph Outputs["📂 docs/outputs/"]
+        O1["arquitetura-institucional.docx/.pdf"]
+        O2["arquitetura-desenvolvedor.docx/.pdf"]
+        O3["infraestrutura.docx/.pdf"]
+        O4["arquitetura-geral.docx/.pdf"]
+        O5["arquitetura-modular.docx/.pdf"]
+        O6["arquitetura-funcional.docx/.pdf"]
+    end
+
+    Config -->|alimenta| Py
+    Templates -->|template Jinja2| Py
+    Diagramas -->|SVGs gerados| Py
+    Template_DOCX -->|estilo| Py
+    Py -->|gera via Pandoc| Outputs

@@ -1,0 +1,39 @@
+---
+title: Arquitetura Geral — Sistema de Automação de Documentação
+---
+graph TD
+    subgraph Entrada["📥 Entrada (por projeto)"]
+        Config["⚙️ config.yaml\n(Configuração Central)"]
+        Templates["📄 Templates Markdown\n(Jinja2)"]
+        Diagramas["🗂️ Diagramas Mermaid\n(.mmd)"]
+    end
+
+    subgraph Motor["🔧 Motor de Geração"]
+        Script["🐍 gerar.py\n(Python)"]
+        MMDC["🖼️ Mermaid CLI\n(mmdc)"]
+        Pandoc["📦 Pandoc"]
+    end
+
+    subgraph Saida["📤 Saída — docs/outputs/"]
+        SVG["🖼️ Imagens SVG"]
+        MD_Render["📝 Markdown\nRenderizado"]
+        DOCX["📘 Documento DOCX"]
+        PDF["📕 Documento PDF"]
+    end
+
+    subgraph Scripts["▶️ Scripts de Entrada"]
+        SH["gerar-*.sh\n(Linux/Mac)"]
+        BAT["gerar-*.bat\n(Windows)"]
+    end
+
+    SH -->|aciona| Script
+    BAT -->|aciona| Script
+    Config -->|lê variáveis| Script
+    Templates -->|processa Jinja2| Script
+    Diagramas -->|converte| MMDC
+    MMDC -->|gera| SVG
+    SVG -->|inclui no markdown| Script
+    Script -->|markdown renderizado| MD_Render
+    MD_Render -->|converte| Pandoc
+    Pandoc -->|gera| DOCX
+    Pandoc -->|gera| PDF

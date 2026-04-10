@@ -1,0 +1,209 @@
+# ============================================================
+# config.yaml — Configuração Central do Projeto
+# Equivalente ao .env: todas as variáveis ficam aqui.
+# O gerador lê este arquivo para preencher todos os templates.
+# ============================================================
+
+# -----------------------------------------------------------
+# IDENTIFICAÇÃO DO PROJETO
+# -----------------------------------------------------------
+projeto:
+  nome: "Sistema de Automação de Documentação Arquitetural"
+  codigo: "script-automacao"
+  sigla: "SADA"
+  versao: "1.0.0"
+  descricao: >
+    Ferramenta para geração automatizada de documentação arquitetural
+    padronizada, versionada em Git e exportada para DOCX/PDF.
+  data_criacao: "2026-04-09"
+  data_revisao: "2026-04-09"
+
+# -----------------------------------------------------------
+# ORGANIZAÇÃO
+# -----------------------------------------------------------
+organizacao:
+  fornecedor: "SOHTAHTECH"
+  cliente: "SOHTAHTECH"
+  departamento: "Arquitetura de Software"
+  responsavel_tecnico: "Vinicius Tasso"
+  responsavel_aprovacao: "Heitor Tasso"
+
+# -----------------------------------------------------------
+# EQUIPE
+# -----------------------------------------------------------
+equipe:
+  - nome: "Vinicius Tasso"
+    papel: "Arquiteto de Sistemas"
+    contato: "viniciustassoinfo@gmail.com"
+  - nome: "Heitor Tasso"
+    papel: "CEO"
+    contato: "heitor.tasso@gmail.com"
+
+# -----------------------------------------------------------
+# AMBIENTES (DSV / HML / PRD)
+# Preencha com as URLs e servidores reais do projeto.
+# -----------------------------------------------------------
+ambientes:
+  desenvolvimento:
+    sigla: "DSV"
+    url: ""
+    servidor: ""
+    banco_dados: ""
+    observacoes: ""
+  homologacao:
+    sigla: "HML"
+    url: ""
+    servidor: ""
+    banco_dados: ""
+    observacoes: ""
+  producao:
+    sigla: "PRD"
+    url: ""
+    servidor: ""
+    banco_dados: ""
+    observacoes: ""
+
+# -----------------------------------------------------------
+# COMPONENTES DO SISTEMA
+# Liste todos os componentes/módulos relevantes do projeto.
+# -----------------------------------------------------------
+componentes:
+  - nome: "config.yaml"
+    tipo: "Configuração"
+    tecnologia: "YAML"
+    descricao: "Arquivo central de configuração do projeto (equivalente ao .env)"
+
+  - nome: "gerar.py"
+    tipo: "Script Principal"
+    tecnologia: "Python 3.x + Jinja2"
+    descricao: "Motor de geração — lê config.yaml, processa templates e chama o Pandoc"
+
+  - nome: "Templates Markdown"
+    tipo: "Templates"
+    tecnologia: "Markdown + Jinja2"
+    descricao: "Modelos reutilizáveis para cada tipo de documento (institucional, dev, infra etc.)"
+
+  - nome: "Diagramas Mermaid"
+    tipo: "Diagramas"
+    tecnologia: "Mermaid (.mmd)"
+    descricao: "Diagramas de arquitetura em código, convertidos para SVG pelo mmdc"
+
+  - nome: "Scripts de Execução"
+    tipo: "Automação"
+    tecnologia: "Bash / Batch"
+    descricao: "Wrappers de entrada para acionar a geração de cada tipo de documento"
+
+  - nome: "template.docx"
+    tipo: "Template Word"
+    tecnologia: "Microsoft Word"
+    descricao: "Modelo corporativo com estilos definidos, usado pelo Pandoc como referência visual"
+
+# -----------------------------------------------------------
+# INTEGRAÇÕES / DEPENDÊNCIAS EXTERNAS
+# -----------------------------------------------------------
+integracoes:
+  - nome: "Pandoc"
+    tipo: "Conversor de Documentos"
+    versao_minima: "3.0"
+    descricao: "Converte Markdown renderizado em DOCX e PDF"
+    instalacao: "https://pandoc.org/installing.html"
+    obrigatorio: true
+
+  - nome: "Mermaid CLI (mmdc)"
+    tipo: "Renderizador de Diagramas"
+    versao_minima: "10.0"
+    descricao: "Converte arquivos .mmd em imagens SVG/PNG para inclusão nos documentos"
+    instalacao: "npm install -g @mermaid-js/mermaid-cli"
+    obrigatorio: true
+
+  - nome: "Python"
+    tipo: "Runtime"
+    versao_minima: "3.8"
+    descricao: "Necessário para executar o gerar.py"
+    instalacao: "https://python.org"
+    obrigatorio: true
+
+  - nome: "Git"
+    tipo: "Controle de Versão"
+    versao_minima: "2.0"
+    descricao: "Versionamento da documentação como código"
+    instalacao: "https://git-scm.com/downloads"
+    obrigatorio: false
+
+# -----------------------------------------------------------
+# REPOSITÓRIO
+# -----------------------------------------------------------
+repositorio:
+  tipo: "Git"
+  url: ""
+  branch_principal: "main"
+  pipeline_ci: ""
+
+# -----------------------------------------------------------
+# CONFIGURAÇÕES DE GERAÇÃO DE DOCUMENTOS
+# -----------------------------------------------------------
+documentos:
+  # Diretório onde todos os arquivos gerados serão salvos
+  output_dir: "docs/outputs"
+
+  # Template Word para estilo visual (deixe vazio para usar padrão do Pandoc)
+  template_docx: "docs/arquitetura/template/template.docx"
+
+  # Formatos de saída desejados
+  formatos:
+    - docx
+    - pdf
+
+  # Opções do Pandoc
+  pandoc:
+    toc: true           # Gera sumário automático
+    toc_depth: 3        # Profundidade do sumário (1=seções, 2=subseções, 3=sub-subseções)
+    numero_secoes: false # Numera as seções automaticamente
+
+# -----------------------------------------------------------
+# TIPOS DE DOCUMENTO
+# Define cada documento que pode ser gerado.
+# -----------------------------------------------------------
+tipos_documento:
+
+  institucional:
+    titulo: "Documento de Arquitetura Institucional"
+    subtitulo: "Documento formal para aprovação e assinatura"
+    template: "docs/arquitetura/templates/institucional.md"
+    output: "arquitetura-institucional"
+    descricao: "Documento A1/A2 para impressão e assinatura pelo cliente"
+
+  desenvolvedor:
+    titulo: "Guia de Arquitetura para Desenvolvedores"
+    subtitulo: "Documentação técnica detalhada"
+    template: "docs/arquitetura/templates/desenvolvedor.md"
+    output: "arquitetura-desenvolvedor"
+    descricao: "Guia técnico completo para a equipe de desenvolvimento"
+
+  infraestrutura:
+    titulo: "Compêndio de Infraestrutura"
+    subtitulo: "Inventário de ambientes, servidores e acessos"
+    template: "docs/arquitetura/templates/infraestrutura.md"
+    output: "infraestrutura"
+    descricao: "Levantamento completo da infraestrutura (DSV, HML, PRD)"
+
+  arquitetura_geral:
+    titulo: "Arquitetura Geral do Sistema"
+    subtitulo: "Visão macro e integrações entre sistemas"
+    template: "docs/arquitetura/templates/arquitetura-geral.md"
+    output: "arquitetura-geral"
+    descricao: "Visão sistêmica com diagramas de integração"
+
+  arquitetura_modular:
+    titulo: "Arquitetura Modular"
+    subtitulo: "Relação entre módulos internos"
+    template: "docs/arquitetura/templates/arquitetura-modular.md"
+    output: "arquitetura-modular"
+    descricao: "Detalhamento dos módulos e suas responsabilidades"
+
+  arquitetura_funcional:
+    titulo: "Arquitetura Funcional"
+    subtitulo: "Fluxos e detalhamento por funcionalidade"
+    template: "docs/arquitetura/templates/arquitetura-funcional.md"
+    output: "arquitetura-funcional"
+    descricao: "Arquitetura organizada por funcionalidade/caso de uso"

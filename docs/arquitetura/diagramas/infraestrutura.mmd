@@ -1,0 +1,27 @@
+---
+title: Infraestrutura e Ambientes
+---
+graph TD
+    subgraph DSV["🔵 Desenvolvimento (DSV)"]
+        DSV_URL["URL: (a definir)"]
+        DSV_SRV["Servidor: (a definir)"]
+        DSV_DB["Banco: (a definir)"]
+    end
+
+    subgraph HML["🟡 Homologação (HML)"]
+        HML_URL["URL: (a definir)"]
+        HML_SRV["Servidor: (a definir)"]
+        HML_DB["Banco: (a definir)"]
+    end
+
+    subgraph PRD["🟢 Produção (PRD)"]
+        PRD_URL["URL: (a definir)"]
+        PRD_SRV["Servidor: (a definir)"]
+        PRD_DB["Banco: (a definir)"]
+    end
+
+    Dev["👨‍💻 Desenvolvedor"] -->|deploy| DSV
+    DSV -->|promoção após testes| HML
+    HML -->|aprovação e go-live| PRD
+
+    Git["📦 Repositório Git"] -->|CI/CD Pipeline| DSV
